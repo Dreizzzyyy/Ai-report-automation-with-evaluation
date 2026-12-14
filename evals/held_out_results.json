@@ -1,0 +1,235 @@
+{
+  "prompt_version": "v1",
+  "expected_cases": 12,
+  "reviewed_reports": 11,
+  "overall_passed": 1,
+  "overall_pass_rate": 0.08333333333333333,
+  "per_check_pass_counts": {
+    "format": 11,
+    "flag": 11,
+    "evidence": 3,
+    "explanation": 2,
+    "next_step": 4
+  },
+  "per_check_scope": "Format across 12 expected cases. Content checks across 11 reviewed reports, including the interrupted case for diagnostic purposes.",
+  "evaluation_note": "Reconciled across three executions using the first logged outcome for each invoice and flag. The interrupted case cannot improve the headline score.",
+  "run_ids_in_log_order": [
+    "7b78f5d1efe3499291c70390feff0909",
+    "fa2bb4010aa7434fbff1875c053fef6d",
+    "1c483985a31849faa3f9445585bfe1d8"
+  ],
+  "usage_across_all_executions": {
+    "logged_new_api_attempts": 16,
+    "known_tokens_from_saved_generated_replies": {
+      "prompt_token_count": 4032,
+      "candidates_token_count": 1828,
+      "total_token_count": 5860
+    },
+    "usage_note": "Includes the later excluded report. Failed and interrupted request usage is unknown.",
+    "estimated_model_cost_usd_on_confirmed_free_tier": 0,
+    "actual_billed_cost_verified": false
+  },
+  "cases": [
+    {
+      "invoice_id": "271-88-8734",
+      "flag_type": "high_total",
+      "first_logged_run_id": "7b78f5d1efe3499291c70390feff0909",
+      "attempts_in_first_logged_outcome": 1,
+      "format_passed": true,
+      "content_checks": {
+        "flag": true,
+        "high total": false,
+        "explanation": false,
+        "next step": false
+      },
+      "overall_passed": false,
+      "request_errors": []
+    },
+    {
+      "invoice_id": "234-65-2137",
+      "flag_type": "high_total",
+      "first_logged_run_id": "7b78f5d1efe3499291c70390feff0909",
+      "attempts_in_first_logged_outcome": 2,
+      "format_passed": true,
+      "content_checks": {
+        "flag": true,
+        "high total": false,
+        "explanation": false,
+        "next step": false
+      },
+      "overall_passed": false,
+      "request_errors": [
+        {
+          "attempt": 1,
+          "reason": "HTTP 504"
+        }
+      ]
+    },
+    {
+      "invoice_id": "744-16-7898",
+      "flag_type": "high_total",
+      "first_logged_run_id": "7b78f5d1efe3499291c70390feff0909",
+      "attempts_in_first_logged_outcome": 1,
+      "format_passed": true,
+      "content_checks": {
+        "flag": true,
+        "high total": false,
+        "explanation": false,
+        "next step": false
+      },
+      "overall_passed": false,
+      "request_errors": []
+    },
+    {
+      "invoice_id": "283-26-5248",
+      "flag_type": "high_total",
+      "first_logged_run_id": "7b78f5d1efe3499291c70390feff0909",
+      "attempts_in_first_logged_outcome": 1,
+      "format_passed": true,
+      "content_checks": {
+        "flag": true,
+        "high total": false,
+        "explanation": false,
+        "next step": false
+      },
+      "overall_passed": false,
+      "request_errors": []
+    },
+    {
+      "invoice_id": "227-50-3718",
+      "flag_type": "low_rating",
+      "first_logged_run_id": "7b78f5d1efe3499291c70390feff0909",
+      "attempts_in_first_logged_outcome": 1,
+      "format_passed": true,
+      "content_checks": {
+        "flag": true,
+        "rating": true,
+        "rule": false,
+        "explanation": true,
+        "next step": true
+      },
+      "overall_passed": false,
+      "request_errors": [],
+      "note": "Gemini gave the correct comparison under triggering_rule. The frozen scorer reads triggered_rule or rule_triggered; the rule check failed."
+    },
+    {
+      "invoice_id": "152-03-4217",
+      "flag_type": "low_rating",
+      "first_logged_run_id": "7b78f5d1efe3499291c70390feff0909",
+      "attempts_in_first_logged_outcome": 2,
+      "format_passed": true,
+      "content_checks": {
+        "flag": true,
+        "rating": true,
+        "rule": true,
+        "explanation": false,
+        "next step": true
+      },
+      "overall_passed": false,
+      "request_errors": [
+        {
+          "attempt": 1,
+          "reason": "ReadTimeout"
+        }
+      ]
+    },
+    {
+      "invoice_id": "447-15-7839",
+      "flag_type": "low_rating",
+      "first_logged_run_id": "7b78f5d1efe3499291c70390feff0909",
+      "attempts_in_first_logged_outcome": 1,
+      "format_passed": true,
+      "content_checks": {
+        "flag": true,
+        "rating": true,
+        "rule": true,
+        "explanation": false,
+        "next step": true
+      },
+      "overall_passed": false,
+      "request_errors": []
+    },
+    {
+      "invoice_id": "411-77-0180",
+      "flag_type": "low_rating",
+      "first_logged_run_id": "7b78f5d1efe3499291c70390feff0909",
+      "attempts_in_first_logged_outcome": 1,
+      "format_passed": true,
+      "content_checks": {
+        "flag": true,
+        "rating": true,
+        "rule": true,
+        "explanation": true,
+        "next step": true
+      },
+      "overall_passed": true,
+      "request_errors": []
+    },
+    {
+      "invoice_id": "379-17-6588",
+      "flag_type": "total_recovered",
+      "first_logged_run_id": "7b78f5d1efe3499291c70390feff0909",
+      "attempts_in_first_logged_outcome": 2,
+      "format_passed": false,
+      "content_checks": null,
+      "overall_passed": false,
+      "request_errors": [
+        {
+          "attempt": 1,
+          "reason": "ReadTimeout"
+        },
+        {
+          "attempt": 2,
+          "reason": "ReadTimeout"
+        }
+      ],
+      "note": "Two timeouts exhausted the allowance. The later successful reply was excluded."
+    },
+    {
+      "invoice_id": "130-98-8941",
+      "flag_type": "total_recovered",
+      "first_logged_run_id": "fa2bb4010aa7434fbff1875c053fef6d",
+      "attempts_in_first_logged_outcome": 1,
+      "format_passed": true,
+      "content_checks": {
+        "flag": true,
+        "recovery flag": false,
+        "explanation": false,
+        "next step": false
+      },
+      "overall_passed": false,
+      "request_errors": []
+    },
+    {
+      "invoice_id": "566-19-5475",
+      "flag_type": "total_recovered",
+      "first_logged_run_id": "1c483985a31849faa3f9445585bfe1d8",
+      "attempts_in_first_logged_outcome": 1,
+      "format_passed": true,
+      "content_checks": {
+        "flag": true,
+        "recovery flag": false,
+        "explanation": false,
+        "next step": false
+      },
+      "overall_passed": false,
+      "request_errors": [],
+      "note": "A previous in-flight request was interrupted with unknown attempt count. Eligibility is uncertain. The reviewed report fails on content either way."
+    },
+    {
+      "invoice_id": "541-89-9860",
+      "flag_type": "total_recovered",
+      "first_logged_run_id": "1c483985a31849faa3f9445585bfe1d8",
+      "attempts_in_first_logged_outcome": 1,
+      "format_passed": true,
+      "content_checks": {
+        "flag": true,
+        "recovery flag": false,
+        "explanation": false,
+        "next step": false
+      },
+      "overall_passed": false,
+      "request_errors": []
+    }
+  ]
+}

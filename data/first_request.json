@@ -1,0 +1,6 @@
+{
+    "invoice_id": "131-15-8856",
+    "flag_type": "low_rating",
+    "rating": 4.0,
+    "rule": {"operator": "<", "cutoff": 4.5},
+}

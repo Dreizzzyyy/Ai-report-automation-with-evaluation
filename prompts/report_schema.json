@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "required": [
+    "flag_type",
+    "summary",
+    "likely_cause",
+    "evidence_used",
+    "suggested_next_step",
+    "confidence"
+  ],
+  "properties": {
+    "flag_type": {
+      "type": "string",
+      "enum": ["low_rating", "high_total", "total_recovered"]
+    },
+    "summary": {"type": "string"},
+    "likely_cause": {"type": "string"},
+    "evidence_used": {"type": "object"},
+    "suggested_next_step": {"type": "string"},
+    "confidence": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    }
+  },
+  "additionalProperties": false
+}

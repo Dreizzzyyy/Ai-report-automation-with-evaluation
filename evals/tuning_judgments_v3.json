@@ -1,0 +1,50 @@
+[
+    {
+        "run_id": "720785b0217544e392678a892603fba8",
+        "invoice_id": "303-96-2227",
+        "flag_type": "high_total",
+        "explanation_passed": false,
+        "next_step_passed": false,
+        "review_note": "The summary correctly describes the invoice amount, but the data gives no cause for the high total. Checking quantity could miss an incorrect unit price. Compare the recorded amount with the total on the original receipt."
+    },
+    {
+        "run_id": "720785b0217544e392678a892603fba8",
+        "invoice_id": "325-77-6186",
+        "flag_type": "high_total",
+        "explanation_passed": false,
+        "next_step_passed": true,
+        "review_note": "The amount is 951.8250. The cutoff triggers review and sets no maximum. Checking quantities and prices against the purchase order can verify the invoice total."
+    },
+    {
+        "run_id": "720785b0217544e392678a892603fba8",
+        "invoice_id": "102-06-2002",
+        "flag_type": "total_recovered",
+        "explanation_passed": false,
+        "next_step_passed": true,
+        "review_note": "The flag confirms reconstruction. The claim that the original total was missing or unreadable is unsupported. Checking the original invoice line items can verify the reconstructed total."
+    },
+    {
+        "run_id": "720785b0217544e392678a892603fba8",
+        "invoice_id": "125-45-2293",
+        "flag_type": "total_recovered",
+        "explanation_passed": false,
+        "next_step_passed": true,
+        "review_note": "The flag confirms reconstruction but gives no cause or calculation method. Checking the original invoice and its line items can verify the amount."
+    },
+    {
+        "run_id": "720785b0217544e392678a892603fba8",
+        "invoice_id": "303-96-2227",
+        "flag_type": "low_rating",
+        "explanation_passed": true,
+        "next_step_passed": false,
+        "review_note": "The 4.4 rating is below 4.5, and its cause is unknown. Check whether the customer left comments. The invoice does not establish that the rating was about vendor performance."
+    },
+    {
+        "run_id": "720785b0217544e392678a892603fba8",
+        "invoice_id": "131-15-8856",
+        "flag_type": "low_rating",
+        "explanation_passed": true,
+        "next_step_passed": true,
+        "review_note": "The 4.0 rating is below 4.5, and its cause is unknown. Check whether the customer left comments before drawing conclusions about service or quality."
+    }      
+]

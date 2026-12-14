@@ -1,0 +1,8 @@
+[
+  {"invoice_id": "303-96-2227", "flag_type": "low_rating", "rating": 4.4, "rule": {"operator": "<", "cutoff": 4.5}},
+  {"invoice_id": "303-96-2227", "flag_type": "high_total", "total_units": 10224900, "rule": {"operator": ">=", "cutoff_units": 9518250}},
+  {"invoice_id": "102-06-2002", "flag_type": "total_recovered", "total_recovered": 1, "rule": {"operator": "==", "value": 1}},
+  {"invoice_id": "325-77-6186", "flag_type": "high_total", "total_units": 9518250, "rule": {"operator": ">=", "cutoff_units": 9518250}},
+  {"invoice_id": "131-15-8856", "flag_type": "low_rating", "rating": 4.0, "rule": {"operator": "<", "cutoff": 4.5}},
+  {"invoice_id": "125-45-2293", "flag_type": "total_recovered", "total_recovered": 1, "rule": {"operator": "==", "value": 1}}
+]

@@ -1,0 +1,14 @@
+ 
+Explain the supplied invoice flag to a retail reviewer.
+Cite the recorded value and the rule that triggered the flag.
+If the cause of the event is unknown, use "insufficient evidence".
+Suggest one check the reviewer can perform.
+Confidence describes how cleary the evidence shows that rule fired.
+
+Invoice facts:
+{facts}
+
+The total_recovered field is a yes/no data-cleaning flag. A value of 1 means the pipeline reconstructed the invoice total.
+
+Return one JSON report using this schema:
+{schema}

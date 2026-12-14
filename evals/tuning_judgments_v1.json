@@ -1,0 +1,37 @@
+[
+    {
+        "invoice_id": "131-15-8856",
+        "flag_type": "low_rating",
+        "explanation_passed": true,
+        "next_step_passed": true,
+        "review_note": "The report explains why the rating triggered the flag and leaves the cause unkown. Checking feedback makes sense, but it should first ask whether the customer left any."
+    },
+    {
+        "invoice_id": "303-96-2227",
+        "flag_type": "low_rating",
+        "explanation_passed": false,
+        "next_step_passed": false,
+        "review_note":  "The rating crossed the cutoff. The cause is unknown, and the suggested next step assumes a service failure."
+    },
+    {
+        "invoice_id": "102-06-2002",
+        "flag_type": "total_recovered",
+        "explanation_passed": false,
+        "next_step_passed": false,
+        "review_note": "The 1 means the pipeline recovered the invoice total. Gemini treated 1 as an amount and suggested checking whether money was applied to a balance. The invoice supports neither claim."
+    },
+    {
+        "invoice_id": "325-77-6186",
+        "flag_type": "high_total",
+        "explanation_passed": false,
+        "next_step_passed": false,
+        "review_note": "The invoice amount equals the cutoff. Gemini described it as an item count and suggested verifying the quantity. Compare the recorded amount with the total on the original receipt."
+    },
+    {
+         "invoice_id": "125-45-2293",
+        "flag_type": "total_recovered",
+        "explanation_passed": false,
+        "next_step_passed": false,
+        "review_note": "The 1 means the pipeline recovered the invoice total. It gives no recovered amount or evidence of an accounting credit. Check the original row and the recovery rule to verify the calculation."
+    }
+]

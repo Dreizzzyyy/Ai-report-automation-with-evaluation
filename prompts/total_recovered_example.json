@@ -1,0 +1,8 @@
+{
+  "flag_type": "total_recovered",
+  "summary": "Invoice 102-06-2002 was flagged because Project 1 marked its total as recovered.",
+  "likely_cause": "insufficient evidence",
+  "evidence_used": {"total_recovered": 1},
+  "suggested_next_step": "Check the original invoice row and apply the recovery rule to see if the calculated total matches the stored total.",
+  "confidence": "high"
+}

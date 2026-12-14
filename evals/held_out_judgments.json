@@ -1,0 +1,79 @@
+[
+    {
+        "invoice_id": "271-88-8734",
+        "flag_type": "high_total",
+        "explanation_passed": false,
+        "next_step_passed": false,
+        "review_note": "The invoice amount exceeded the cutoff. The summary implies an item count, and checking the quantity would not verify the amount. Compare the recorded total with the original receipt."
+    },
+    {
+        "invoice_id": "234-65-2137",
+        "flag_type": "high_total",
+        "explanation_passed": false,
+        "next_step_passed": false,
+        "review_note": "The report cites the correct numbers but describes the invoice amount as an item count. Its suggested action checks quantity. Compare the invoice amount with the total on the original receipt."
+    },
+    {
+        "invoice_id": "744-16-7898",
+        "flag_type": "high_total",
+        "explanation_passed": false,
+        "next_step_passed": false,
+        "review_note": "The amount exceeded the cutoff. The invoice gives no evidence of a bulk order or clerical error, so the cause is unknown. The suggested action checks item quantity. Compare the recorded total with the original receipt."
+    },
+    {
+        "invoice_id": "283-26-5248",
+        "flag_type": "high_total",
+        "explanation_passed": false,
+        "next_step_passed": false,
+        "review_note": "The summary describes the invoice amount as an item count. The quantity could match even if the unit price were wrong. Compare the recorded invoice amount with the total on the original receipt."
+    },
+    {   
+        "invoice_id": "227-50-3718",
+        "flag_type": "low_rating",
+        "explanation_passed": true,
+        "next_step_passed": true,
+        "review_note": "The recorded rating of 4.4 is below 4.5. The invoice gives no reason for the rating, so insufficient evidence is appropriate. Checking feedback is reasonable, but the reviewer should first check whether the customer left comments."
+    },
+    {
+        "invoice_id": "152-03-4217",
+        "flag_type": "low_rating",
+        "explanation_passed": false,
+        "next_step_passed": true,
+        "review_note": "The rating of 4.3 is below 4.5. The invoice gives no evidence that service or product quality was poor. Checking feedback is reasonable if the customer left comments."
+    },
+    {
+        "invoice_id": "447-15-7839",
+        "flag_type": "low_rating",
+        "explanation_passed": false,
+        "next_step_passed": true,
+        "review_note": "The 4.2 rating is below 4.5. The invoice does not establish whom the customer rated or why. Checking for customer comments could explain the rating, but the reviewer should first see whether comments exist and what they say."
+    },
+    {
+        "invoice_id": "411-77-0180",
+        "flag_type": "low_rating",
+        "explanation_passed": true,
+        "next_step_passed": true,
+        "review_note": "The 4.3 rating is below 4.5, and the invoice gives no reason for the score. Feedback could explain the rating. Check whether the customer left comments before concluding there was a service or product issue."
+    },
+    {
+        "invoice_id": "130-98-8941",
+        "flag_type": "total_recovered",
+        "explanation_passed": false,
+        "next_step_passed": false,
+        "review_note": "The 1 means the pipeline reconstructed the invoice total. It gives no amount and no evidence of a line-item adjustment or refund reversal. Check the original invoice row and the recovery rule to verify the stored total."
+    },
+    {
+        "invoice_id": "566-19-5475",
+        "flag_type": "total_recovered",
+        "explanation_passed": false,
+        "next_step_passed": false,
+        "review_note": "The flag records that the pipeline reconstructed the total. It gives no amount, cause, or evidence of a balance adjustment. Check the original invoice row and the recovery rule to verify the calculation."
+    },
+    {
+        "invoice_id": "541-89-9860",
+        "flag_type": "total_recovered",
+        "explanation_passed": false,
+        "next_step_passed": false,
+        "review_note": "The 1 means the pipeline reconstructed the invoice total. The flag gives no amount or reason for recovery and no evidence of a claim or settlement. Check the original invoice row and the recovery rule to verify the reconstructed total."
+    }         
+]

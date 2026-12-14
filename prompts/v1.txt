@@ -1,0 +1,12 @@
+ 
+Explain the supplied invoice flag to a retail reviewer.
+Cite the recorded value and the rule that triggered the flag.
+If the cause of the event is unknown, use "insufficient evidence".
+Suggest one check the reviewer can perform.
+Confidence describes how cleary the evidence shows that rule fired.
+
+Invoice facts:
+{facts}
+
+Return one JSON report using this schema:
+{schema}

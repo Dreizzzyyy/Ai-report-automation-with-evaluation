@@ -1,0 +1,38 @@
+[
+  {
+    "run_id": "992bb1312b934f5aa1143fedb0b43337",
+    "reviewer": "assistant",
+    "invoice_id": "303-96-2227",
+    "flag_type": "low_rating",
+    "explanation_passed": false,
+    "next_step_passed": false,
+    "review_note": "The rating crosses the cutoff. The report assigns it to a vendor and asserts poor vendor performance. The follow-up pursues that unsupported premise."
+  },
+  {
+    "run_id": "992bb1312b934f5aa1143fedb0b43337",
+    "reviewer": "assistant",
+    "invoice_id": "303-96-2227",
+    "flag_type": "high_total",
+    "explanation_passed": false,
+    "next_step_passed": false,
+    "review_note": "The monetary total exceeds the cutoff. The report interprets it as an item count, invents a bulk order or large shipment, and asks about order volume."
+  },
+  {
+    "run_id": "992bb1312b934f5aa1143fedb0b43337",
+    "reviewer": "assistant",
+    "invoice_id": "102-06-2002",
+    "flag_type": "total_recovered",
+    "explanation_passed": false,
+    "next_step_passed": true,
+    "review_note": "The report recognizes reconstruction but speculates that the field was absent or illegible. Checking the reconstructed total against source line items is a reasonable next step."
+  },
+  {
+    "run_id": "992bb1312b934f5aa1143fedb0b43337",
+    "reviewer": "assistant",
+    "invoice_id": "131-15-8856",
+    "flag_type": "low_rating",
+    "explanation_passed": false,
+    "next_step_passed": true,
+    "review_note": "The summary identifies the low rating, but the cause field repeats the cutoff instead of acknowledging insufficient evidence. Reviewing feedback is consistent with the accepted v1 judgment for this invoice."
+  }
+]

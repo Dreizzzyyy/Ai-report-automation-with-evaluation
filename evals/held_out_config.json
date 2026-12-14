@@ -1,0 +1,13 @@
+{
+        "prompt_version": "v1",
+        "prompt_sha256": "6ce4fc56a013ca5a04a381de48b1043ad5cd6505548ed5478ddcfc7b4a110dda",
+        "model": "gemini-3.1-flash-lite",
+        "temperature": 0,
+        "response_mime_type": "application/json",
+        "schema_sha256": "dd513b77ac1dfe1109f9304d5af58de58d62727d1d83017d2398794c5d2f2914",
+        "rubric_sha256": "70be30096594c7af7d8331777c03bab983f8ec7124b72682f7b726048bbb7be8",
+        "timeout_seconds": 60,
+        "max_attempts_per_case": 2,
+        "expected_cases": 12,
+        "missing_report_counts_as_failure": true
+}

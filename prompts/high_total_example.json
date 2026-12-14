@@ -1,0 +1,8 @@
+{
+    "flag_type": "high_total",
+    "summary": "Invoice 325-77-6186 was flagged because its total was 951.8250, exactly the cutoff for a high total.",
+    "likely_cause": "insufficient evidence",
+    "evidence_used": {"total_units": 9518250, "cutoff_units": 9518250},
+    "suggested_next_step": "Compare the recorded total of 951.8250 with the total on the original receipt to check if they match.",
+    "confidence": "high"
+}

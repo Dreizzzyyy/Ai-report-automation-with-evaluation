@@ -1,0 +1,168 @@
+{
+  "data/gemini_066da3b70a5ac6e0aa552d468658ea47862537bbebb4b5fbf7564ff060f1c3a1.json": {
+    "flag_type": "low_rating",
+    "summary": "The invoice 303-96-2227 was flagged because its rating fell below the required threshold.",
+    "likely_cause": "insufficient evidence",
+    "evidence_used": {
+      "recorded_value": 4.4,
+      "rule_triggered": "rating < 4.5"
+    },
+    "suggested_next_step": "Review the vendor's performance history or recent feedback comments to determine why the rating is below the 4.5 threshold.",
+    "confidence": "high"
+  },
+  "data/gemini_09b51abedbc2439ca77e11bc3845a4567e1c24458b45c321d4f333d9786cc2fa.json": {
+    "flag_type": "total_recovered",
+    "summary": "The invoice 125-45-2293 has been flagged because the total recovered amount matches the trigger threshold.",
+    "likely_cause": "A recovery process or adjustment was successfully applied to this invoice, resulting in a recovered value of 1.",
+    "evidence_used": {
+      "recorded_value": 1,
+      "triggering_rule": "total_recovered == 1"
+    },
+    "suggested_next_step": "Verify the source of the recovery adjustment in the accounting ledger to ensure the credit was applied to the correct invoice.",
+    "confidence": "high"
+  },
+  "data/gemini_10c04869b16969db190b760cfc36fbd9fc190925a9e46f9e222f2b9b64df1dba.json": {
+    "flag_type": "high_total",
+    "summary": "The invoice 303-96-2227 has been flagged because the total unit count exceeds the established threshold for standard processing.",
+    "likely_cause": "The invoice represents a bulk order or a large-scale shipment that naturally exceeds the typical unit volume limit.",
+    "evidence_used": {
+      "recorded_value": 10224900,
+      "triggering_rule": "total_units >= 9518250"
+    },
+    "suggested_next_step": "Verify the purchase order documentation to confirm if this high volume is consistent with the client's historical ordering patterns or a specific bulk contract.",
+    "confidence": "high"
+  },
+  "data/gemini_11295b6553c383d2adbe03abf5370eb7aa77361d273b21ecbb97dec6cee11abd.json": {
+    "flag_type": "low_rating",
+    "summary": "Invoice 131-15-8856 was flagged because the customer rating fell below the acceptable threshold.",
+    "likely_cause": "The customer provided a rating of 4.0, which is below the minimum required score of 4.5.",
+    "evidence_used": {
+      "recorded_value": 4.0,
+      "rule_triggered": "rating < 4.5"
+    },
+    "suggested_next_step": "Review the customer feedback comments associated with this invoice to identify specific service or product issues.",
+    "confidence": "high"
+  },
+  "data/gemini_1ca824f83bd7e27e8662ffc94eb1debf3e8a8d37705821f8fe465fa932e0a669.json": {
+    "flag_type": "low_rating",
+    "summary": "The invoice 303-96-2227 was flagged because its rating fell below the minimum acceptable threshold.",
+    "likely_cause": "The vendor or service provider associated with this invoice has a performance rating that does not meet company standards.",
+    "evidence_used": {
+      "recorded_value": 4.4,
+      "rule_triggered": "rating < 4.5"
+    },
+    "suggested_next_step": "Review the vendor's performance history and recent feedback comments to determine if this is an isolated incident or a recurring quality issue.",
+    "confidence": "high"
+  },
+  "data/gemini_445baa33d25b1577b7ce516d2ef11ecee1cc5c8f4291454b84bb3130b2313289.json": {
+    "flag_type": "low_rating",
+    "summary": "The invoice received a rating of 4.0, which falls below the minimum acceptable threshold of 4.5.",
+    "likely_cause": "insufficient evidence",
+    "evidence_used": {
+      "recorded_value": 4.0,
+      "triggered_rule": "rating < 4.5"
+    },
+    "suggested_next_step": "Review the customer feedback comments or internal notes associated with invoice 131-15-8856 to identify specific service or product quality issues.",
+    "confidence": "high"
+  },
+  "data/gemini_5956fe2a7426d6f3a0f655a2acf0f9e10b9e48b78637845168143afae96c5cb6.json": {
+    "flag_type": "high_total",
+    "summary": "The invoice 325-77-6186 was flagged because the total units processed met or exceeded the defined threshold for high-volume transactions.",
+    "likely_cause": "insufficient evidence",
+    "evidence_used": {
+      "recorded_value": 9518250,
+      "triggered_rule": "total_units >= 9518250"
+    },
+    "suggested_next_step": "Verify the purchase order or shipping manifest to confirm if the high unit count is accurate or a data entry error.",
+    "confidence": "high"
+  },
+  "data/gemini_6b488362d908e15fc155b1390100b7ad14e8ce8b131b2cfffcb8ac6a34383e0a.json": {
+    "flag_type": "total_recovered",
+    "summary": "The invoice total for ID 125-45-2293 was successfully reconstructed by the data pipeline.",
+    "likely_cause": "The original invoice total was missing or unreadable, requiring the system to calculate it from line-item data.",
+    "evidence_used": {
+      "recorded_value": 1,
+      "triggering_rule": "total_recovered == 1"
+    },
+    "suggested_next_step": "Verify the reconstructed total against the original physical or digital invoice document to ensure the line-item summation is accurate.",
+    "confidence": "high"
+  },
+  "data/gemini_8ac00601d102a26c887d3ef5f930f30a598ee667fb97ba72287e94feed9ea577.json": {
+    "flag_type": "low_rating",
+    "summary": "The invoice received a rating of 4.0, which falls below the minimum acceptable threshold of 4.5.",
+    "likely_cause": "insufficient evidence",
+    "evidence_used": {
+      "recorded_rating": 4.0,
+      "rule_cutoff": 4.5,
+      "rule_operator": "<"
+    },
+    "suggested_next_step": "Review the qualitative feedback or comments associated with invoice 131-15-8856 to identify specific service or quality issues.",
+    "confidence": "high"
+  },
+  "data/gemini_a0414220c86eb1a1290a15f2601933de04ea380ef2f60285a43f7141be6607c2.json": {
+    "flag_type": "high_total",
+    "summary": "The invoice 303-96-2227 triggered a high_total flag because its monetary value exceeded the defined threshold.",
+    "likely_cause": "The invoice total is exceptionally high, potentially indicating a data entry error or an unusually large bulk order.",
+    "evidence_used": {
+      "recorded_value": 10224900,
+      "triggered_rule": "total_units >= 9518250"
+    },
+    "suggested_next_step": "Verify the invoice against the original purchase order or vendor contract to confirm if the high unit count is accurate.",
+    "confidence": "high"
+  },
+  "data/gemini_b5c0bc90d9ac0d2032044580b42fd3272762f25d92c2dc3128c7428234f61898.json": {
+    "flag_type": "total_recovered",
+    "summary": "The invoice 102-06-2002 triggered a flag because the total recovered amount matches the rule criteria.",
+    "likely_cause": "A successful recovery action was applied to this invoice, resulting in a recovered total of 1.",
+    "evidence_used": {
+      "recorded_value": 1,
+      "triggered_rule": "total_recovered == 1"
+    },
+    "suggested_next_step": "Verify the recovery ledger to confirm the source of the recovered amount and ensure it was correctly applied to the invoice balance.",
+    "confidence": "high"
+  },
+  "data/gemini_b9f61cdc983b668528779a8454b437965d34c81b09fd0f8d2fc3d1b487681c9d.json": {
+    "flag_type": "total_recovered",
+    "summary": "The invoice total was not present in the original document and was reconstructed by the data pipeline.",
+    "likely_cause": "The original invoice document was likely missing the total amount field or it was illegible during the initial extraction process.",
+    "evidence_used": {
+      "recorded_value": 1,
+      "triggered_rule": "total_recovered == 1"
+    },
+    "suggested_next_step": "Verify the reconstructed total against the line items listed on the original invoice image to ensure mathematical accuracy.",
+    "confidence": "high"
+  },
+  "data/gemini_d40757d40be9cd7b504d57d9b4f42fa7745f00c56bb2f62c66d9fc8f46ad7ee4.json": {
+    "flag_type": "total_recovered",
+    "summary": "The invoice total was successfully reconstructed by the data pipeline, triggering the total_recovered flag.",
+    "likely_cause": "The original invoice total was missing or unreadable during the initial ingestion process, requiring the system to calculate it from line items.",
+    "evidence_used": {
+      "recorded_value": 1,
+      "triggered_rule": "total_recovered == 1"
+    },
+    "suggested_next_step": "Verify the reconstructed total against the original physical or digital invoice document to ensure the line item summation is accurate.",
+    "confidence": "high"
+  },
+  "data/gemini_e736f88caf3ec7e603ebfa43f8cfc54291621aa84d923a072bc8f452a83c64aa.json": {
+    "flag_type": "high_total",
+    "summary": "The invoice 325-77-6186 triggered a high_total flag because its monetary value met or exceeded the defined threshold.",
+    "likely_cause": "The invoice total reached the maximum allowable limit of 951,825.00 (represented as 9,518,250,000 units).",
+    "evidence_used": {
+      "recorded_value": 9518250,
+      "triggering_rule": "total_units >= 9518250"
+    },
+    "suggested_next_step": "Verify the invoice line items against the purchase order to ensure the high total is accurate and not a data entry error.",
+    "confidence": "high"
+  },
+  "data/gemini_f8030831d78cbbf3857dfa3cde0424ef2d4c2b22f1ed0b0f488ea6e9693e979e.json": {
+    "flag_type": "low_rating",
+    "summary": "The invoice 303-96-2227 has been flagged because the vendor's rating falls below the minimum acceptable threshold.",
+    "likely_cause": "The vendor's performance rating is currently below the required quality standard.",
+    "evidence_used": {
+      "recorded_value": 4.4,
+      "rule_triggered": "rating < 4.5"
+    },
+    "suggested_next_step": "Review the vendor's recent performance history and feedback logs to identify specific areas of service failure.",
+    "confidence": "high"
+  }
+}

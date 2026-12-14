@@ -1,0 +1,11 @@
+{
+  "flag_type": "low_rating",
+  "summary": "The invoice received a rating of 4.0, which falls below the minimum acceptable threshold of 4.5.",
+  "likely_cause": "insufficient evidence",
+  "evidence_used": {
+    "recorded_value": 4.0,
+    "triggered_rule": "rating < 4.5"
+  },
+  "suggested_next_step": "Review the customer feedback comments or internal notes associated with invoice 131-15-8856 to identify specific service or product quality issues.",
+  "confidence": "high"
+}

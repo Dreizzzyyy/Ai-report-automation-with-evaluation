@@ -1,0 +1,8 @@
+{
+  "flag_type": "low_rating",
+  "summary": "Invoice 131-15-8856 was flagged because its rating was 4.0, which is below the cutoff of 4.5.",
+  "likely_cause": "insufficient evidence",
+  "evidence_used": {"rating": 4.0, "cutoff": 4.5},
+  "suggested_next_step": "Check whether the customer left feedback explaining why they gave a 4.0 rating.",
+  "confidence": "high"
+}

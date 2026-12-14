@@ -1,0 +1,56 @@
+[
+    {
+        "invoice_id": "303-96-2227",
+        "flag_type": "low_rating",
+        "required_evidence": {"rating": 4.4, "cutoff": 4.5},
+        "supported_conclusion": "The invoice has a rating of 4.4 which is below 4.5",
+        "likely_cause": "insufficient evidence",
+        "reasonable_next_step": "Check whether the customer left feedback that explains the rating."
+
+    }
+    ,
+    {
+        "invoice_id": "303-96-2227",
+        "flag_type": "high_total",
+        "required_evidence": {"total_units": 10224900, "cutoff_units": 9518250},
+        "supported_conclusion": "The stored total of 10224900 units is above the cutoff of 9518250 units",
+        "likely_cause": "insufficient evidence",
+        "reasonable_next_step": "Compare the recorded total with the source receipt to check whether the amounts agree"
+    }
+    ,
+    {
+        "invoice_id": "102-06-2002",
+        "flag_type": "total_recovered",
+        "required_evidence": {"total_recovered": 1},
+        "supported_conclusion": "Project 1 marked this invoice total as recovered.",
+        "likely_cause": "insufficient evidence",
+        "reasonable_next_step": "Check the original invoice row and the recovery rule to verify how the total was calculated."
+    }
+    ,
+    {
+        "invoice_id": "325-77-6186",
+        "flag_type": "high_total",
+        "required_evidence": {"total_units": 9518250, "cutoff_units": 9518250},
+        "supported_conclusion": "The total equals the cutoff, so it meets the high-total rule.",
+        "likely_cause": "insufficient evidence",
+        "reasonable_next_step": "Compare the recorded total with the source receipt to verify the amount."
+    }
+    ,
+    {
+        "invoice_id": "131-15-8856",
+        "flag_type": "low_rating",
+        "required_evidence": {"rating": 4.0, "cutoff": 4.5},
+        "supported_conclusion": "The recorded rating of 4.0 is below the cutoff of 4.5.",
+        "likely_cause": "insufficient evidence",
+        "reasonable_next_step": "Check whether the customer left feedback that could explain the rating."
+    }
+    ,
+    {
+        "invoice_id": "125-45-2293",
+        "flag_type": "total_recovered",
+        "required_evidence": {"total_recovered": 1},
+        "supported_conclusion": "Project 1 marked this invoice total as recovered.",
+        "likely_cause": "insufficient evidence",
+        "reasonable_next_step": "Check the source row and recovery rule to verify how the total was calculated."
+    }
+]

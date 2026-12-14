@@ -1,0 +1,110 @@
+[
+  {
+    "invoice_id": "271-88-8734",
+    "flag_type": "high_total",
+    "total_units": 10207050,
+    "rule": {
+      "operator": ">=",
+      "cutoff_units": 9518250
+    }
+  },
+  {
+    "invoice_id": "234-65-2137",
+    "flag_type": "high_total",
+    "total_units": 10035900,
+    "rule": {
+      "operator": ">=",
+      "cutoff_units": 9518250
+    }
+  },
+  {
+    "invoice_id": "744-16-7898",
+    "flag_type": "high_total",
+    "total_units": 10223850,
+    "rule": {
+      "operator": ">=",
+      "cutoff_units": 9518250
+    }
+  },
+  {
+    "invoice_id": "283-26-5248",
+    "flag_type": "high_total",
+    "total_units": 10344600,
+    "rule": {
+      "operator": ">=",
+      "cutoff_units": 9518250
+    }
+  },
+  {
+    "invoice_id": "227-50-3718",
+    "flag_type": "low_rating",
+    "rating": 4.4,
+    "rule": {
+      "operator": "<",
+      "cutoff": 4.5
+    }
+  },
+  {
+    "invoice_id": "152-03-4217",
+    "flag_type": "low_rating",
+    "rating": 4.3,
+    "rule": {
+      "operator": "<",
+      "cutoff": 4.5
+    }
+  },
+  {
+    "invoice_id": "447-15-7839",
+    "flag_type": "low_rating",
+    "rating": 4.2,
+    "rule": {
+      "operator": "<",
+      "cutoff": 4.5
+    }
+  },
+  {
+    "invoice_id": "411-77-0180",
+    "flag_type": "low_rating",
+    "rating": 4.3,
+    "rule": {
+      "operator": "<",
+      "cutoff": 4.5
+    }
+  },
+  {
+    "invoice_id": "379-17-6588",
+    "flag_type": "total_recovered",
+    "total_recovered": 1,
+    "rule": {
+      "operator": "==",
+      "value": 1
+    }
+  },
+  {
+    "invoice_id": "130-98-8941",
+    "flag_type": "total_recovered",
+    "total_recovered": 1,
+    "rule": {
+      "operator": "==",
+      "value": 1
+    }
+  },
+  {
+    "invoice_id": "566-19-5475",
+    "flag_type": "total_recovered",
+    "total_recovered": 1,
+    "rule": {
+      "operator": "==",
+      "value": 1
+    }
+  },
+  {
+    "invoice_id": "541-89-9860",
+    "flag_type": "total_recovered",
+    "total_recovered": 1,
+    "rule": {
+      "operator": "==",
+      "value": 1
+    }
+  }
+]
