@@ -2,7 +2,7 @@
 
 This Python workflow helps a retail analyst decide what to check on a flagged invoice. It reads a public practice dataset from a SQLite database, applies three review rules, and asks Gemini to draft one explanation per flag. For example, a customer rating of 4.4 explains why the low-rating rule fired. To investigate why the customer gave that score, the analyst can check whether they left feedback.
 
-**Held-out report quality: 1 of 12 cases passed every check (8.3%).** Gemini often identified the right flag but gave an unsupported explanation or suggested investigating the wrong thing. **Workflow tests: 13 of 13 passed.** These cover software behavior such as threshold boundaries, retries, scoring a missing report, and skipping completed work on a rerun.
+**Held-out report quality: 1 of 12 cases every check (8.3%).** Gemini often identified the right flag but gave an unsupported explanation or suggested investigating the wrong thing. **Workflow tests: 13 of 13 passed.** These cover software behavior such as threshold boundaries, retries, scoring a missing report, and skipping completed work on a rerun.
 
 ## How an invoice becomes a report
 
