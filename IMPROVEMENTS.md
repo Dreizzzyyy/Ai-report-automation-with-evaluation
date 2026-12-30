@@ -65,13 +65,16 @@ Gemini also recommended the following action:
 The [reviewer](evals/tuning_judgments_v3.json) accepted the explanation and suggested action because examining customer feedback could provide additional context before assigning a cause. Nevertheless, the failed evidence check prevented the report from receiving an overall pass.
 
 Together, these findings identified three limitations affecting report quality and evaluation reliability: **unsupported claims, false negatives and missing reports caused by API failures**. Addressing these limitations forms the basis of the proposed improvements.
+
 # The Goal
 
-For retail analysts to rely on automated invoice reports, each report must accurately explain why an invoice was flagged, support its conclusions with available evidence and recommend an appropriate next step.
+We aim to improve the reliability of automated invoice reports so that retail analysts can understand why an invoice was flagged and determine what to investigate next.
 
-To address the limitations identified in Tables 2 and 3, this project aims to explore and evaluate possible solutions for improving report accuracy, evaluation consistency and system reliability. The proposed improvements aim to achieve **6/6 passing tuning cases (100%) across three consecutive runs**, while preserving the existing evaluation criteria.
+To address the limitations identified in Tables 2 and 3, we propose exploring and evaluating possible solutions to reduce unsupported claims, improve the recognition of valid evidence and recover from temporary API failures.
 
-The following sections will examine each limitation, compare potential solutions and present the theoretical justification for the selected approach. Implementation and further evaluation will be necessary to determine whether these proposed improvements achieve the intended results.
+Our target is to achieve **6/6 passing tuning cases (100%) in each of three consecutive runs**. Each run would generate fresh reports under the same configuration, with every report required to satisfy all five existing evaluation criteria.
+
+The following sections compare potential solutions, examine their theoretical foundations and explain the rationale behind each proposed approach.
 
 # Section 1 — Prompt Engineering
 
