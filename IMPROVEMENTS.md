@@ -91,6 +91,51 @@ Together, these techniques aim to improve factual accuracy and evaluation consis
 While prompt engineering addresses report quality, successful report generation also depends on API availability. Section 2 will examine how automatic retry mechanisms can improve reliability during temporary API failures.
 
 ---
+# Section 2 — API Reliability
+
+## 2.1 Limitations
+
+Improving prompt quality addresses the accuracy of generated reports. However, the evaluation also depends on whether Gemini successfully returns a response.
+
+As discussed in The Problem, a report must satisfy all five evaluation checks to pass. During the earlier prompt evaluations, API failures left one case in v1 and two cases in v2 without a report. Each missing report counted as a failure regardless of prompt quality.
+
+The existing retry mechanism allows two request attempts and handles selected HTTP errors. However, it immediately retries eligible requests without considering the server's recommended waiting period. It also excludes HTTP 429 (Too Many Requests), which can occur when API rate limits are exceeded.
+
+This limitation became apparent during Experiment 1. An HTTP 503 (Service Unavailable) error recovered automatically, while an HTTP 429 error required manual intervention.
+
+## 2.2 Possible Solutions
+
+Several retry strategies could improve API reliability while controlling additional requests and execution time. Table 5 compares three approaches.
+
+### Table 5. Comparison of API retry strategies
+
+| Method | Advantages | Limitations |
+|---|---|---|
+| **A. Fixed-delay retry** | Simple to implement and predictable. | A fixed waiting period may be insufficient or unnecessarily long. |
+| **B. Exponential backoff with jitter** | Gradually increases waiting periods and reduces simultaneous retries. | Multiple attempts can increase execution time and API usage. |
+| **C. Single retry with server-provided delays** | Adapts to server instructions while limiting additional requests. | A single retry may be insufficient during prolonged service interruptions. |
+
+Google recommends retrying temporary API failures with appropriate delays, randomized waiting periods and a maximum retry limit [6]. The appropriate strategy depends on the application's reliability requirements and resource constraints.
+
+## 2.3 Proposed Approach
+
+We propose **Method C — Single Retry with Server-Provided Delays** because it addresses the observed rate-limit failure while preserving the existing two-attempt limit.
+
+The proposed mechanism would first determine whether an API error is eligible for another attempt. Potentially temporary errors, including HTTP 408, 429, 500, 502, 503 and 504, would qualify for consideration. Errors indicating invalid credentials or an exhausted daily quota would stop further requests.
+
+For eligible errors, the system would inspect the `Retry-After` HTTP header and Google's `retryDelay` response field. Both mechanisms communicate how long a client should wait before submitting another request [7], [8]. When both values are available, the system would select the longer waiting period.
+
+If the server provides no usable delay, the proposed implementation would wait 60 seconds for HTTP 429 and two seconds for other eligible errors. It would also introduce a small randomized delay of 0.1–0.9 seconds, known as *jitter*, to reduce the likelihood of simultaneous retries [6]. Server-requested delays exceeding 120 seconds would stop the retry.
+
+These numerical thresholds reflect the configuration tested in Experiment 2. Their suitability for larger workloads requires further evaluation.
+
+The preliminary experiment verified the retry mechanism through 14 offline checks repeated three times. Additional simulations confirmed that all six cases correctly initiated a second request following a simulated HTTP 429 response. All 18 live requests succeeded on their first attempt, leaving recovery from real API failures unverified.
+
+Any report that remains unavailable after the permitted attempts would continue to count as a failure under the existing evaluation criteria.
+
+Having examined potential improvements to prompt quality and API reliability, the next consideration is how the project identifies failures and evaluates future changes. Section 3 will examine the role of Evaluation-Driven Development (EDD) in supporting this process.
+
+---
 
 ## References
 
@@ -103,3 +148,9 @@ While prompt engineering addresses report quality, successful report generation 
 [4] H. Joren, J. Zhang, C.-S. Ferng, D.-C. Juan, A. Taly, and C. Rashtchian, “[Sufficient context: A new lens on retrieval augmented generation systems](https://research.google/pubs/sufficient-context-a-new-lens-on-retrieval-augmented-generation-systems-2/),” in *Proc. Int. Conf. Learning Representations (ICLR)*, 2025.
 
 [5] S. Mishra, D. Khashabi, C. Baral, Y. Choi, and H. Hajishirzi, “[Reframing instructional prompts to GPTk’s language](https://aclanthology.org/2022.findings-acl.50/),” in *Findings of the Association for Computational Linguistics: ACL 2022*, Dublin, Ireland, 2022, pp. 589–612.
+
+[6] Google, “[Troubleshooting guide — Retry strategy](https://ai.google.dev/gemini-api/docs/troubleshooting#retry-strategy),” *Gemini API Documentation*, accessed Dec. 30, 2026.
+
+[7] R. Fielding, M. Nottingham, and J. Reschke, Eds., “[HTTP semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3),” Internet Engineering Task Force, RFC 9110, sec. 10.2.3, Jun. 2022.
+
+[8] Google, “[RetryInfo — Google RPC error details](https://github.com/googleapis/googleapis/blob/master/google/rpc/error_details.proto#L77-L89),” *Google APIs*, accessed Dec. 30, 2026.
