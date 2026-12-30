@@ -53,3 +53,53 @@ For retail analysts to rely on automated invoice reports, each report must accur
 To address the limitations identified in Tables 2 and 3, this project aims to explore and evaluate possible solutions for improving report accuracy, evaluation consistency and system reliability. The proposed improvements aim to achieve **6/6 passing tuning cases (100%) across three consecutive runs**, while preserving the existing evaluation criteria.
 
 The following sections will examine each limitation, compare potential solutions and present the theoretical justification for the selected approach. Implementation and further evaluation will be necessary to determine whether these proposed improvements achieve the intended results.
+
+# Section 1 — Prompt Engineering
+
+## 1.1 Limitations
+
+As shown in Table 2, prompt v3 correctly identified all six invoice flags. However, only one report passed the evidence check, and only two provided supported explanations.
+
+These failures revealed two distinct limitations. Gemini sometimes inferred causes that the invoice data could not establish. In other cases, it presented accurate evidence using field names the evaluator could not recognize, as illustrated in Table 3.
+
+Addressing both limitations requires clearer instructions about what Gemini can conclude and how it should present the supporting evidence.
+
+## 1.2 Possible Solutions
+
+Several prompting approaches could address these limitations. Table 4 compares their advantages and trade-offs.
+
+### Table 4. Comparison of prompt improvement methods
+
+| Method | Advantages | Limitations |
+|---|---|---|
+| **A. Structured, evidence-grounded prompting** | Defines business rules, evidence requirements and reasoning boundaries. | Instruction compliance is not guaranteed. |
+| **B. Few-shot prompting** | Demonstrates expected behavior through example reports. | Increases token usage and may encourage overfitting to examples. |
+| **C. Stricter JSON schema** | Enforces required fields and data types. | Cannot guarantee factual accuracy or supported reasoning. |
+
+Google's prompt design guide discusses explicit instructions and few-shot examples [1], while its structured output documentation explains why schema-compliant responses still require semantic validation [2].
+
+## 1.3 Proposed Approach
+
+We propose **Method A — Structured, Evidence-Grounded Prompting** because it directly addresses the unsupported conclusions and evidence formatting inconsistencies identified in Tables 2 and 3. Although few-shot prompting can demonstrate expected behavior [1], it introduces additional tokens and potential overfitting. A stricter JSON schema can enforce structural consistency, but it cannot guarantee factual accuracy [2].
+
+The proposed approach combines five prompting techniques. First, **explicit business definitions** clarify the meaning of invoice fields, monetary units and rule thresholds, following Google's recommendations for reducing ambiguity in prompts [1]. Second, **grounding** restricts Gemini's factual claims to the supplied invoice data. Zhou et al. [3] demonstrated that carefully designed prompts can improve a model's faithfulness to its supplied context. Third, **evidence formatting** specifies the required field names and data types to maintain compatibility with the existing evaluator [2].
+
+To further reduce unsupported conclusions, **causal constraints** would require Gemini to report `insufficient evidence` whenever the invoice data cannot establish an underlying cause. This choice is motivated by Joren et al. [4], who found that language models frequently generated incorrect answers when the available context was insufficient. Finally, **flag-specific instructions** would separate the requirements for each invoice flag into simpler, clearly defined tasks. Mishra et al. [5] demonstrated that restructuring complex instructions can improve language model performance across multiple tasks.
+
+Together, these techniques aim to improve factual accuracy and evaluation consistency while preserving the existing model, report schema and evaluation criteria. Their effectiveness would be evaluated across three consecutive runs using the same six tuning cases.
+
+While prompt engineering addresses report quality, successful report generation also depends on API availability. Section 2 will examine how automatic retry mechanisms can improve reliability during temporary API failures.
+
+---
+
+## References
+
+[1] Google, “[Prompt design strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies),” *Gemini API Documentation*, accessed Dec. 30, 2026.
+
+[2] Google, “[Structured outputs](https://ai.google.dev/gemini-api/docs/structured-output),” *Gemini API Documentation*, accessed Dec. 30, 2026.
+
+[3] W. Zhou, S. Zhang, H. Poon, and M. Chen, “[Context-faithful prompting for large language models](https://aclanthology.org/2023.findings-emnlp.968/),” in *Findings of the Association for Computational Linguistics: EMNLP 2023*, Singapore, 2023, pp. 14544–14556.
+
+[4] H. Joren, J. Zhang, C.-S. Ferng, D.-C. Juan, A. Taly, and C. Rashtchian, “[Sufficient context: A new lens on retrieval augmented generation systems](https://research.google/pubs/sufficient-context-a-new-lens-on-retrieval-augmented-generation-systems-2/),” in *Proc. Int. Conf. Learning Representations (ICLR)*, 2025.
+
+[5] S. Mishra, D. Khashabi, C. Baral, Y. Choi, and H. Hajishirzi, “[Reframing instructional prompts to GPTk’s language](https://aclanthology.org/2022.findings-acl.50/),” in *Findings of the Association for Computational Linguistics: ACL 2022*, Dublin, Ireland, 2022, pp. 589–612.
