@@ -135,6 +135,7 @@ Any report that remains unavailable after the permitted attempts would continue 
 
 Having examined potential improvements to prompt quality and API reliability, the next consideration is how the project identifies failures and evaluates future changes. Section 3 will examine the role of Evaluation-Driven Development (EDD) in supporting this process.
 
+---
 # Section 3 — Semi-Automated Evaluation-Driven Development
 
 ## 3.1 Limitations
@@ -248,7 +249,6 @@ The original evaluation results would remain available as a historical baseline.
 
 Ultimately, achieving **6/6 passing tuning cases across three consecutive runs** would demonstrate consistency under the selected evaluation conditions. Independent validation would provide further evidence of whether these improvements extend to unfamiliar invoices. Any conclusions would remain limited to the size, coverage and characteristics of the evaluated dataset.
 
----
 ---
 
 ## References
