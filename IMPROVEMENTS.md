@@ -80,165 +80,160 @@ The following sections compare potential solutions, examine their theoretical fo
 
 ## 1.1 Limitations
 
-As shown in Table 2, prompt v3 correctly identified all six invoice flags. However, only one report passed the evidence check, and only two provided supported explanations.
+As shown in Table 2, Gemini correctly identified all six invoice flags using prompt v3. However, only one report passed the evidence check, and only two provided supported explanations.
 
-These failures revealed two distinct limitations. Gemini sometimes inferred causes that the invoice data could not establish. In other cases, it presented accurate evidence using field names the evaluator could not recognize, as illustrated in Table 3.
+Examining the generated reports revealed two distinct problems. Gemini occasionally inferred causes that the available invoice data could not establish. In other cases, it presented accurate evidence in a format that the evaluator failed to recognize, as illustrated in Table 3.
 
-Addressing both limitations requires clearer instructions about what Gemini can conclude and how it should present the supporting evidence.
+These findings raise the question of whether more precise instructions could improve both factual accuracy and compatibility with the existing evaluation system.
 
 ## 1.2 Possible Solutions
 
-Several prompting approaches could address these limitations. Table 4 compares their advantages and trade-offs.
+The identified limitations could be addressed by modifying how Gemini generates reports or how the evaluator interprets the supplied evidence. Table 4 compares four possible approaches.
 
-### Table 4. Comparison of prompt improvement methods
+### Table 4. Comparison of report quality improvement methods
 
 | Method | Advantages | Limitations |
 |---|---|---|
 | **A. Structured, evidence-grounded prompting** | Defines business rules, evidence requirements and reasoning boundaries. | Instruction compliance is not guaranteed. |
-| **B. Few-shot prompting** | Demonstrates expected behavior through example reports. | Increases token usage and may encourage overfitting to examples. |
-| **C. Stricter JSON schema** | Enforces required fields and data types. | Cannot guarantee factual accuracy or supported reasoning. |
-
-Google's prompt design guide discusses explicit instructions and few-shot examples [1], while its structured output documentation explains why schema-compliant responses still require semantic validation [2].
+| **B. Few-shot prompting** | Demonstrates expected behavior through example reports. | Increases token usage and may encourage overfitting to examples [1]. |
+| **C. Stricter JSON schema** | Enforces required fields and data types. | Cannot guarantee factual accuracy or supported reasoning [2]. |
+| **D. Evidence normalization** | Allows the evaluator to recognize equivalent evidence formats while preserving factual requirements. | Requires additional validation logic and does not directly address unsupported claims. |
 
 ## 1.3 Proposed Approach
 
-We propose **Method A — Structured, Evidence-Grounded Prompting** because it directly addresses the unsupported conclusions and evidence formatting inconsistencies identified in Tables 2 and 3. Although few-shot prompting can demonstrate expected behavior [1], it introduces additional tokens and potential overfitting. A stricter JSON schema can enforce structural consistency, but it cannot guarantee factual accuracy [2].
+We propose **Method A — Structured, Evidence-Grounded Prompting** as the initial approach because it could address both identified limitations while preserving the existing model, report schema and evaluation criteria. Keeping these components unchanged would also allow us to examine the effect of prompt revisions independently.
 
-The proposed approach combines five prompting techniques. First, **explicit business definitions** clarify the meaning of invoice fields, monetary units and rule thresholds, following Google's recommendations for reducing ambiguity in prompts [1]. Second, **grounding** restricts Gemini's factual claims to the supplied invoice data. Zhou et al. [3] demonstrated that carefully designed prompts can improve a model's faithfulness to its supplied context. Third, **evidence formatting** specifies the required field names and data types to maintain compatibility with the existing evaluator [2].
+The proposed approach would combine five complementary techniques. First, **explicit business definitions** would clarify the meaning of invoice fields, monetary units and rule thresholds, following Google's recommendations for reducing ambiguity in prompts [1]. Second, **grounding** would restrict factual claims to the supplied invoice data. Zhou et al. [3] demonstrated that carefully designed prompts can improve a model's faithfulness to its provided context.
 
-To further reduce unsupported conclusions, **causal constraints** would require Gemini to report `insufficient evidence` whenever the invoice data cannot establish an underlying cause. This choice is motivated by Joren et al. [4], who found that language models frequently generated incorrect answers when the available context was insufficient. Finally, **flag-specific instructions** would separate the requirements for each invoice flag into simpler, clearly defined tasks. Mishra et al. [5] demonstrated that restructuring complex instructions can improve language model performance across multiple tasks.
+Third, **evidence formatting** would specify the required field names and data types for each flag. For example, the low-rating instructions would explicitly require `recorded_value` and `triggered_rule`, addressing the formatting inconsistency identified in Table 3.
 
-Together, these techniques aim to improve factual accuracy and evaluation consistency while preserving the existing model, report schema and evaluation criteria. Their effectiveness would be evaluated across three consecutive runs using the same six tuning cases.
+Fourth, **causal constraints** would require Gemini to report `insufficient evidence` whenever the supplied facts cannot establish an underlying cause. This approach is motivated by Joren et al. [4], who found that language models frequently generated incorrect answers when the available context was insufficient.
 
-While prompt engineering addresses report quality, successful report generation also depends on API availability. Section 2 will examine how automatic retry mechanisms can improve reliability during temporary API failures.
+Finally, **flag-specific instructions** would divide the reporting task into separate instructions for low ratings, high totals and reconstructed totals. Mishra et al. [5] demonstrated that restructuring complex instructions into simpler tasks can improve model performance across several language processing tasks.
+
+For example, a low customer rating establishes why an invoice triggered a review but provides insufficient information to determine the cause of the rating. Under the proposed approach, Gemini would explain the threshold comparison and recommend checking whether the customer provided additional feedback.
+
+We hypothesize that combining these techniques could reduce unsupported claims and improve evidence consistency. Their effectiveness would be evaluated across three consecutive runs using the same six tuning cases, with evidence accuracy and explanation quality assessed separately.
+
+While clearer instructions could improve the quality of generated reports, they cannot prevent interruptions in communication with the Gemini API. Section 2 therefore examines potential improvements to API reliability.
 
 # Section 2 — API Reliability
 
 ## 2.1 Limitations
 
-Improving prompt quality addresses the accuracy of generated reports. However, the evaluation also depends on whether Gemini successfully returns a response.
+During the evaluation of prompts v1 and v2, repeated API errors left three cases without usable reports. As shown in the [evaluation logs](data/tuning_log.jsonl), these failures involved HTTP 503 (Service Unavailable) and HTTP 504 (Gateway Timeout). Each missing report counted as a failure regardless of prompt quality.
 
-As discussed in The Problem, a report must satisfy all five evaluation checks to pass. During the earlier prompt evaluations, API failures left one case in v1 and two cases in v2 without a report. Each missing report counted as a failure regardless of prompt quality.
+The existing [retry mechanism](src/report_validation.py) permits two request attempts but immediately retries eligible errors without considering the server's recommended waiting period. It also excludes HTTP 429 (Too Many Requests), which can occur when API rate limits are exceeded.
 
-The existing retry mechanism allows two request attempts and handles selected HTTP errors. However, it immediately retries eligible requests without considering the server's recommended waiting period. It also excludes HTTP 429 (Too Many Requests), which can occur when API rate limits are exceeded.
-
-This limitation became apparent during Experiment 1. An HTTP 503 (Service Unavailable) error recovered automatically, while an HTTP 429 error required manual intervention.
+An immediate retry may encounter the same temporary condition that caused the original request to fail. Introducing an appropriate waiting period could improve the likelihood of recovery while controlling additional API usage.
 
 ## 2.2 Possible Solutions
 
-Several retry strategies could improve API reliability while controlling additional requests and execution time. Table 5 compares three approaches.
+Several retry strategies could address temporary API failures. Table 5 compares their advantages and limitations.
 
 ### Table 5. Comparison of API retry strategies
 
 | Method | Advantages | Limitations |
 |---|---|---|
-| **A. Fixed-delay retry** | Simple to implement and predictable. | A fixed waiting period may be insufficient or unnecessarily long. |
-| **B. Exponential backoff with jitter** | Gradually increases waiting periods and reduces simultaneous retries. | Multiple attempts can increase execution time and API usage. |
-| **C. Single retry with server-provided delays** | Adapts to server instructions while limiting additional requests. | A single retry may be insufficient during prolonged service interruptions. |
+| **A. Fixed-delay retry** | Simple to implement and provides predictable waiting periods. | A fixed delay may be insufficient or unnecessarily long. |
+| **B. Exponential backoff with jitter** | Progressively increases waiting periods and reduces simultaneous retries. | Multiple retries can increase execution time and API usage. |
+| **C. Single retry with server-provided delays** | Adapts to server recommendations while limiting additional requests. | A single retry may be insufficient during prolonged service interruptions. |
 
-Google recommends retrying temporary API failures with appropriate delays, randomized waiting periods and a maximum retry limit [6]. The appropriate strategy depends on the application's reliability requirements and resource constraints.
+Google recommends exponential backoff, randomized waiting periods and a maximum retry limit when handling temporary API failures [6]. Applying these principles requires considering the project's API budget and acceptable execution time.
 
 ## 2.3 Proposed Approach
 
-We propose **Method C — Single Retry with Server-Provided Delays** because it addresses the observed rate-limit failure while preserving the existing two-attempt limit.
+We propose **Method C — Single Retry with Server-Provided Delays** because it could improve recovery from temporary API failures while preserving the existing limit of two attempts per case.
 
-The proposed mechanism would first determine whether an API error is eligible for another attempt. Potentially temporary errors, including HTTP 408, 429, 500, 502, 503 and 504, would qualify for consideration. Errors indicating invalid credentials or an exhausted daily quota would stop further requests.
+The proposed mechanism would distinguish potentially temporary errors from those requiring corrective action. HTTP 408, 429, 500, 502, 503 and 504 would be considered for another attempt. Invalid credentials and confirmed daily quota exhaustion would prevent unnecessary retries.
 
-For eligible errors, the system would inspect the `Retry-After` HTTP header and Google's `retryDelay` response field. Both mechanisms communicate how long a client should wait before submitting another request [7], [8]. When both values are available, the system would select the longer waiting period.
+For eligible errors, the system would examine the `Retry-After` HTTP header and Google's `retryDelay` response field. Both communicate how long a client should wait before submitting another request [7], [8]. When both values are available, the longer waiting period would take precedence.
 
-If the server provides no usable delay, the proposed implementation would wait 60 seconds for HTTP 429 and two seconds for other eligible errors. It would also introduce a small randomized delay of 0.1–0.9 seconds, known as *jitter*, to reduce the likelihood of simultaneous retries [6]. Server-requested delays exceeding 120 seconds would stop the retry.
+In the absence of server guidance, we propose an initial waiting period of 60 seconds for temporary rate limits and two seconds for other eligible errors. A small randomized delay of 0.1–0.9 seconds, known as *jitter*, would help reduce simultaneous retries [6]. If the server recommends waiting longer than 120 seconds, the system would skip the retry.
 
-These numerical thresholds reflect the configuration tested in Experiment 2. Their suitability for larger workloads requires further evaluation.
+These values represent proposed configuration parameters whose effectiveness would require further evaluation.
 
-The preliminary experiment verified the retry mechanism through 14 offline checks repeated three times. Additional simulations confirmed that all six cases correctly initiated a second request following a simulated HTTP 429 response. All 18 live requests succeeded on their first attempt, leaving recovery from real API failures unverified.
+We hypothesize that allowing temporary service conditions to recover before submitting another request could reduce missing reports without increasing the maximum number of permitted attempts. Any case that remains unsuccessful would continue to count as a failure under the existing evaluation criteria.
 
-Any report that remains unavailable after the permitted attempts would continue to count as a failure under the existing evaluation criteria.
-
-Having examined potential improvements to prompt quality and API reliability, the next consideration is how the project identifies failures and evaluates future changes. Section 3 will examine the role of Evaluation-Driven Development (EDD) in supporting this process.
+Assessing whether these changes improve report availability and overall performance requires a consistent evaluation process. Section 3 therefore examines the application of Evaluation-Driven Development (EDD).
 
 # Section 3 — Semi-Automated Evaluation-Driven Development
 
 ## 3.1 Limitations
 
-The proposed improvements to prompt engineering and API reliability require a systematic way to determine whether each modification improves report quality.
+Determining whether the proposed improvements increase report quality and reliability requires a consistent evaluation process. The project already follows the principles of Evaluation-Driven Development (EDD), an approach in which evaluation results guide subsequent development decisions [9].
 
-The project already follows the principles of Evaluation-Driven Development (EDD), an approach in which evaluation results guide subsequent development decisions [9]. As demonstrated in Table 2, each prompt version was evaluated against the same six tuning cases to identify recurring failures.
+However, repeated evaluations and comparisons between prompt versions still require manual coordination. The existing [caching mechanism](src/run_batch.py) also reuses responses for identical requests, which could conceal variations in Gemini's output during repeated evaluations.
 
-However, repeated evaluation and experiment comparison still require manual coordination. Additionally, all five recorded baseline judgments lack a run identifier. Because the existing scorer accepts judgments without this identifier, a subsequent evaluation of the same prompt version could reuse an earlier judgment, potentially affecting the validity of the results.
-
-These limitations become increasingly important as the number of experiments grows.
+Additionally, all five [baseline judgments](evals/tuning_judgments_v1.json) lack a run identifier. Because the [scoring script](src/source_tuning.py) accepts judgments without this identifier, a previous assessment could be applied to a newly generated report, potentially affecting the validity of the results.
 
 ## 3.2 Possible Solutions
 
-The evaluation workflow can be improved through different levels of automation. Table 6 compares three approaches according to their responsibilities, resource requirements and limitations.
+These limitations could be addressed through different levels of automation. Table 6 compares three approaches to managing the evaluation and improvement process.
 
 ### Table 6. Comparison of evaluation-driven development approaches
 
 | Method | Advantages | Limitations |
 |---|---|---|
-| **A. Manual EDD** | Provides direct control over failure analysis and prompt revisions. | Requires manual coordination of repeated runs and experiment comparisons. |
-| **B. Semi-automated EDD** | Automates repeated execution, scoring and experiment comparison while preserving human judgment. | Requires continued human review of explanations and suggested actions. |
+| **A. Manual EDD** | Provides direct control over failure analysis and prompt revisions. | Requires manual coordination of repeated evaluations and comparisons. |
+| **B. Semi-automated EDD** | Automates repeated execution, score calculation and experiment comparison while preserving human judgment. | Requires continued human review of explanations and suggested actions. |
 | **C. Automatic Prompt Optimization (APO)** | Generates and evaluates alternative prompts automatically. | Introduces additional computational costs, implementation complexity and potential overfitting. |
 
-Pryzant et al. [10] demonstrated that automatic prompt optimization can improve performance by generating and evaluating alternative instructions. However, its effectiveness depends on the evaluation objective and available development data. With only six tuning cases, repeatedly optimizing against the same examples could favor improvements that fail to generalize to unfamiliar invoices.
+Pryzant et al. [10] demonstrated that automatic prompt optimization can improve performance by generating and evaluating alternative instructions. However, repeatedly optimizing against only six tuning cases could produce instructions that perform well on familiar examples while failing to generalize to unseen invoices.
 
 ## 3.3 Proposed Approach
 
-We propose **Method B — Semi-Automated Evaluation-Driven Development** because it provides a practical balance between evaluation consistency, API usage and human oversight.
+We propose **Method B — Semi-Automated Evaluation-Driven Development** because it could reduce repetitive evaluation work while preserving human oversight and limiting additional API usage.
 
-The proposed approach follows the principles of **human-in-the-loop evaluation**, in which automated measurements complement human judgment. OpenAI's evaluation guidelines recommend automating measurable criteria while retaining human feedback to maintain alignment with the intended evaluation objectives [9].
+This approach follows the principles of **human-in-the-loop evaluation**, in which automated measurements complement human judgment. OpenAI's evaluation guidelines recommend automating measurable criteria and using human feedback to maintain alignment with the intended evaluation objectives [9].
 
-Python would continue to evaluate JSON validity, flag accuracy and supporting evidence. A human reviewer would assess whether each explanation is supported by the supplied invoice data and whether the suggested action is appropriate. For example, Python can verify that a customer rating falls below the required threshold, while the reviewer determines whether Gemini introduces unsupported assumptions about the customer's experience.
+The proposed workflow would automate three consecutive evaluation runs using the same six tuning cases and a fixed configuration. Each run would generate fresh responses without reusing cached reports. The original responses would be stored separately for each run to prevent subsequent evaluations from overwriting earlier results.
 
-To preserve evaluation integrity, each judgment would be associated with its exact run identifier, invoice identifier and flag type. Reports awaiting review would remain unscored until the required judgments are recorded. Missing reports would continue to count as failures.
+Python would validate the JSON structure, flag identity and supporting evidence. A human reviewer would then compare each report with its corresponding invoice data and rule definition to determine whether the explanation is supported and the suggested action is appropriate.
 
-The workflow would then automate three consecutive evaluation runs using the same configuration and six tuning cases, generating fresh responses without reusing cached reports. This consistency requirement is motivated by the work of Yao et al. [11], who introduced the *pass^k* metric to evaluate whether AI systems succeed across repeated trials.
+Each judgment would be associated with a unique combination of run identifier, invoice identifier and flag type. Reports awaiting review would remain unscored, while missing reports would continue to count as failures.
 
-Following human review, Python would automatically compare experiment results, calculate individual evaluation scores and summarize recurring failures. These findings would guide subsequent prompt revisions, while the developer would retain responsibility for deciding which modifications to implement.
+Once the reviews are complete, Python would calculate each run's pass rate, compare prompt versions and summarize recurring failures. These findings would guide subsequent prompt revisions, while the developer would retain responsibility for deciding which changes to implement.
 
-Although achieving **6/6 across three consecutive runs** would demonstrate consistency on the tuning cases, it would provide limited evidence about performance on unfamiliar invoices. Section 4 will therefore examine independent validation and documentation of the proposed improvements.
+Our target of **6/6 passing tuning cases in each of three consecutive runs** is inspired by the *pass^k* metric introduced by Yao et al. [11], which measures the probability of success across all repeated trials.
+
+Achieving this target would provide evidence of consistency on the six tuning cases. Section 4 examines how independent validation could determine whether these improvements extend to previously unseen invoices.
 
 # Section 4 — Independent Validation and Documentation
 
 ## 4.1 Limitations
 
-The proposed evaluation workflow in Section 3 aims to establish whether the improved system can consistently pass all six tuning cases. However, repeated success on these cases provides limited evidence of how the system performs on unfamiliar invoices.
+The original [held-out evaluation](evals/held_out_results.json) recorded a pass rate of **1/12 (8.3%)** using prompt v1. The results revealed weaknesses in evidence formatting, factual interpretation and suggested actions.
 
-The original project contains 18 evaluation cases, divided into six tuning cases and twelve held-out cases. During the original [held-out evaluation](evals/held_out_results.json), prompt v1 achieved an overall pass rate of **1/12 (8.3%)**. The results revealed additional weaknesses in evidence formatting, factual interpretation and suggested actions.
+Although these cases remain useful for identifying recurring failures, their outcomes have already been examined. Dwork et al. [12] demonstrated that repeatedly using holdout data to guide development decisions can introduce overfitting and compromise the reliability of subsequent performance estimates.
 
-Since these outcomes have already been examined, using the same cases to validate subsequent improvements could introduce evaluation bias. Dwork et al. [12] demonstrated that repeatedly using holdout data to guide development decisions can lead to overfitting and unreliable estimates of generalization.
-
-An independent evaluation is therefore necessary to determine whether the proposed improvements remain effective on previously unseen invoices.
+An independent evaluation would therefore be necessary to determine whether the proposed improvements extend beyond the six tuning cases and previously examined invoices.
 
 ## 4.2 Possible Solutions
 
-Several validation strategies could be used to assess the improved system. Table 7 compares their advantages and limitations.
+Table 7 compares three approaches to evaluating the proposed improvements.
 
 ### Table 7. Comparison of validation strategies
 
 | Method | Advantages | Limitations |
 |---|---|---|
 | **A. Repeated tuning evaluation** | Measures response consistency across multiple executions. | Provides limited evidence of performance on unfamiliar invoices. |
-| **B. Re-evaluation of the original held-out cases** | Determines whether previously identified failures have been resolved. | Previous exposure to the evaluation results limits independence. |
-| **C. Independent evaluation using unseen invoices** | Provides a fresh assessment of the system's ability to generalize. | Requires additional evaluation cases, reference answers and API requests. |
-
-Although the first two methods remain useful for monitoring consistency and identifying recurring failures, an independent evaluation provides stronger evidence of performance beyond the cases examined during development.
+| **B. Re-evaluation of the original held-out cases** | Identifies whether previously observed failures recur. | Prior exposure to the results limits independence. |
+| **C. Independent evaluation using unseen invoices** | Enables a direct comparison of both configurations on unfamiliar cases. | Requires additional reference answers, human reviews and API requests. |
 
 ## 4.3 Proposed Approach
 
-We propose **Method C — Independent Evaluation Using Unseen Invoices** to assess whether the improvements introduced in Sections 1–3 generalize to unfamiliar data.
+We propose **Method C — Independent Evaluation Using Unseen Invoices** because it would allow the original and revised configurations to be assessed under comparable conditions while reducing the risk of evaluation bias.
 
-The proposed approach would begin by identifying invoices that have never been used during prompt development, demonstrations, tuning or previous evaluations. Cases would be separated according to invoice ID to prevent different flags from the same invoice appearing across development and validation datasets. This follows the principle of grouped data separation described in the scikit-learn documentation [13].
+The proposed evaluation would exclude every invoice previously used in demonstrations, prompt development, tuning or testing. Separating cases by invoice ID would prevent different flags from the same invoice appearing across development and validation datasets. This follows the principle of grouped data separation described in the scikit-learn documentation [13].
 
-The availability of eligible invoices would be assessed before determining the final sample size. This is particularly important for high-total invoices, where the original selection criteria identified only ten qualifying records. Six of these records have already appeared in the tuning and held-out datasets, leaving at most four eligible invoices before further exclusions.
+The availability of eligible invoices would be assessed before determining the sample size. For example, the original [selection criteria](docs/architecture.md#selecting-cases-for-review) identified ten high-total invoices. Six have already appeared in the tuning and held-out datasets, leaving at most four eligible invoices before further exclusions.
 
-To minimize selection bias, the number of cases per flag would be established in advance, and eligible invoices would be randomly selected using a recorded random seed. The evaluation would aim to cover all three flag types while documenting any limitations in available data.
+To minimize selection bias, the number of cases per flag would be established in advance. Eligible invoices would then be randomly selected using a recorded random seed, and their expected answers would be prepared before generating any reports.
 
-Before generating reports, the expected answers and supporting evidence would be established independently. The selected prompt, Gemini model, generation settings, retry policy, report schema and evaluation rubric would then be frozen to prevent changes from influencing the final results.
+Both the original and proposed configurations would be frozen and evaluated once against the same unseen cases using fresh API responses. The evaluation would retain all five existing criteria. Reports would be presented in randomized order with their configuration labels concealed during human review to reduce potential reviewer bias.
 
-The system would undergo a single independent evaluation using fresh API responses. Each report would be assessed against the existing five evaluation criteria, combining automated validation with human judgment. Cases that fail to produce a usable report after the permitted retry attempts would remain in the evaluation denominator and count as failures.
-
-The primary performance metric would be calculated as follows.
+Each configuration's performance would be calculated using the held-out report pass rate.
 
 $$
 \text{Held-out Report Pass Rate} =
@@ -247,26 +242,33 @@ $$
 \times 100\%
 $$
 
-To support transparency and reproducibility, the evaluation results would be documented alongside the experimental configuration, individual failure patterns and resource consumption. Mitchell et al. [14] proposed standardized model documentation as a means of communicating evaluation procedures, performance characteristics and limitations.
+Missing reports would remain in the denominator and count as failures. A case-by-case comparison would identify which previously failing cases passed under the revised configuration and which previously passing cases failed.
 
-Following these principles, Table 8 summarizes the information that would be recorded after implementation and independent validation.
+Since the proposed changes involve both prompt engineering and API reliability, any observed performance difference would reflect their combined effect. Establishing the individual contribution of each modification would require separate controlled comparisons.
+
+## 4.4 Proposed Documentation
+
+Transparent documentation would allow readers to examine the evaluation conditions, interpret the results and identify remaining limitations. Mitchell et al. [14] proposed standardized model documentation to communicate performance characteristics, evaluation procedures and limitations.
+
+Following these principles, Table 8 outlines the information that would be recorded after implementation and independent validation.
 
 ### Table 8. Proposed evaluation documentation
 
 | Category | Information to be documented |
 |---|---|
-| **Evaluation dataset** | Number of tuning and held-out cases, invoice selection criteria and flag distribution. |
-| **Experimental configuration** | Prompt version, Gemini model, generation settings, retry policy and evaluation rubric. |
-| **Tuning performance** | Individual results across three consecutive runs and consistency of passing cases. |
-| **Independent validation** | Overall held-out pass rate, passed cases against total cases and results for each flag type. |
+| **Evaluation dataset** | Sample size, selection criteria, random seed, invoice separation and flag distribution. |
+| **Evaluation configuration** | Prompt version, Gemini model, generation settings, retry policy and scoring rubric. |
+| **Tuning performance** | Individual pass rates across three consecutive runs. |
+| **Independent validation** | Passed cases, total cases, percentages and results for each flag type under both configurations. |
+| **Comparative analysis** | Cases that improved, remained unchanged or declined under the revised configuration. |
 | **Failure analysis** | Formatting errors, incorrect evidence, unsupported explanations, inappropriate actions and missing reports. |
 | **Resource consumption** | API attempts, retries, cache hits, token usage, execution time and estimated cost. |
-| **Reproducibility** | Run identifiers, versioned prompts, evaluation references and recorded reviewer judgments. |
+| **Reproducibility** | Run identifiers, versioned prompts, separately stored responses, reference answers and reviewer judgments. |
 | **Limitations** | Sample size, dataset coverage, evaluation bias and remaining system weaknesses. |
 
-The original evaluation results would remain available as a historical baseline. The updated results would be recorded separately in `README.md`, `docs/experiments.md` and `docs/architecture.md`, allowing readers to distinguish the original implementation from subsequent improvements.
+The original evaluation results would remain available as a historical baseline. Future findings would be documented separately in `README.md`, `docs/experiments.md` and `docs/architecture.md`.
 
-Ultimately, achieving **6/6 passing tuning cases across three consecutive runs** would demonstrate consistency under the selected evaluation conditions. Independent validation would provide further evidence of whether these improvements extend to unfamiliar invoices. Any conclusions would remain limited to the size, coverage and characteristics of the evaluated dataset.
+Ultimately, the proposed improvements aim to achieve **6/6 passing tuning cases across three consecutive runs** while preserving the existing evaluation criteria. Independent validation would provide additional evidence of their effectiveness on unfamiliar invoices, with conclusions limited to the cases and conditions evaluated.
 
 ---
 
