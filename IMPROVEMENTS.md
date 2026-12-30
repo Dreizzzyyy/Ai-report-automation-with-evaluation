@@ -90,7 +90,6 @@ Together, these techniques aim to improve factual accuracy and evaluation consis
 
 While prompt engineering addresses report quality, successful report generation also depends on API availability. Section 2 will examine how automatic retry mechanisms can improve reliability during temporary API failures.
 
----
 # Section 2 — API Reliability
 
 ## 2.1 Limitations
@@ -135,7 +134,6 @@ Any report that remains unavailable after the permitted attempts would continue 
 
 Having examined potential improvements to prompt quality and API reliability, the next consideration is how the project identifies failures and evaluates future changes. Section 3 will examine the role of Evaluation-Driven Development (EDD) in supporting this process.
 
----
 # Section 3 — Semi-Automated Evaluation-Driven Development
 
 ## 3.1 Limitations
@@ -178,7 +176,6 @@ Following human review, Python would automatically compare experiment results, c
 
 Although achieving **6/6 across three consecutive runs** would demonstrate consistency on the tuning cases, it would provide limited evidence about performance on unfamiliar invoices. Section 4 will therefore examine independent validation and documentation of the proposed improvements.
 
----
 # Section 4 — Independent Validation and Documentation
 
 ## 4.1 Limitations
