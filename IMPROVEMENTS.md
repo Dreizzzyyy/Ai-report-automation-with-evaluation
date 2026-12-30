@@ -242,9 +242,9 @@ $$
 \times 100\%
 $$
 
-Missing reports would remain in the denominator and count as failures. A case-by-case comparison would identify which previously failing cases passed under the revised configuration and which previously passing cases failed.
+Missing reports would remain in the denominator and count as failures. For each unseen case, a paired comparison would record whether both configurations passed, both failed, only the original configuration passed or only the revised configuration passed.
 
-Since the proposed changes involve both prompt engineering and API reliability, any observed performance difference would reflect their combined effect. Establishing the individual contribution of each modification would require separate controlled comparisons.
+Any observed difference in performance would be interpreted within the conditions of the evaluation. Since each configuration would be evaluated once per case, variations in model responses and temporary API failures could influence the results. Establishing whether the proposed modifications caused an improvement, or determining the individual contribution of each modification, would require additional controlled comparisons.
 
 ## 4.4 Proposed Documentation
 
